@@ -5,7 +5,7 @@ import { FILE_URL } from "../api";
 
 function About() {
     const location = useLocation();
-    const id = location.state?.id;
+const id = location.state?.id ?? 1144;
     
     const [contents, setContents] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -113,12 +113,10 @@ function About() {
                                     const doc = content.productCategoryDocuments?.[0];
                                     const rawFileUrl = doc?.fileupload || "";
                                     
-                                    // ✅ 1. Direct URL Construct kiya (No proxy)
                                     const originalUrl = rawFileUrl 
                                         ? (rawFileUrl.startsWith('http') ? rawFileUrl : `${FILE_URL}${rawFileUrl.startsWith('/') ? '' : '/'}${rawFileUrl}`) 
                                         : "";
 
-                                    // ✅ 2. Regex fix kiya taaki query params (?v=1) wali images bhi detect ho
                                     const isImage = originalUrl && /\.(jpeg|jpg|gif|png|webp|svg)(\?.*)?$/i.test(originalUrl);
 
                                     const hasImage = isImage;
@@ -130,12 +128,11 @@ function About() {
                                                     <div className="about-image-box">
                                                         <div className="image-inner">
                                                             <img
-                                                                src={originalUrl} // ✅ Direct URL use kiya
+                                                                src={originalUrl}
                                                                 alt={doc?.altTag || content.name || "About Us"}
                                                                 className="about-main-image"
                                                                 loading="lazy"
                                                                 onError={(e) => {
-                                                                    // Agar image load na ho toh hide kar do
                                                                     e.target.style.display = 'none';
                                                                 }}
                                                             />
@@ -225,7 +222,6 @@ function About() {
                     .about-card { position: relative; z-index: 2; width: 100%; background: rgba(255, 255, 255, 0.96); border: 1px solid rgba(0, 0, 0, 0.055); border-radius: 20px; box-shadow: 0 15px 50px rgba(20, 30, 50, 0.08); overflow: hidden; margin-bottom: 30px; }
                     .about-card:last-child { margin-bottom: 0; }
                     
-                    /* ✅ Inline styles hataye taaki CSS class properly kaam kare */
                     .about-visual { width: 100%; height: 100%; padding: 30px; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #fff7ef, #ffffff); border-bottom: 1px solid #eee; }
                     .about-image-box { position: relative; width: 100%; max-width: 100%; padding: 8px; display: flex; justify-content: center; }
                     .image-inner { position: relative; z-index: 2; width: 100%; height: auto; max-height: 450px; background: #ffffff; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); border: 1px solid rgba(255, 102, 0, 0.08); padding: 10px; }
@@ -238,9 +234,60 @@ function About() {
                     .title-line span { display: block; height: 4px; border-radius: 5px; background: #ff6600; }
                     .title-line span:nth-child(1) { width: 42px; } .title-line span:nth-child(2) { width: 18px; opacity: 0.55; } .title-line span:nth-child(3) { width: 7px; opacity: 0.3; }
                     .about-short-intro { color: #3c4653; font-size: 16px; font-weight: 600; line-height: 1.75; margin-bottom: 18px; }
-                    .about-description { color: #68717d; font-size: 15px; line-height: 1.9; }
-                    .about-description p { margin-bottom: 14px; } .about-description strong { color: #303944; }
-                    .about-description ul, .about-description ol { padding-left: 22px; margin-bottom: 18px; } .about-description li { margin-bottom: 8px; }
+                    
+                    /* =====================================================
+                       ✅ ABOUT DESCRIPTION & CKEDITOR IMAGE FIXES
+                    ===================================================== */
+                    .about-description { color: #68717d; font-size: 15px; line-height: 1.9; overflow-wrap: break-word; }
+                    .about-description p { margin-bottom: 14px; } 
+                    .about-description strong { color: #303944; }
+                    .about-description ul, .about-description ol { padding-left: 22px; margin-bottom: 18px; } 
+                    .about-description li { margin-bottom: 8px; }
+
+                    /* Clearfix: Taaki text image ke niche overflow na kare */
+                    .about-description::after {
+                        content: "";
+                        display: table;
+                        clear: both;
+                    }
+
+                    /* General Image Constraints */
+                    .about-description img {
+                        max-width: 100% !important;
+                        max-height: 350px !important;
+                        width: auto !important;
+                        height: auto !important;
+                        object-fit: contain !important;
+                        border-radius: 8px !important;
+                        margin: 5px 0 !important;
+                    }
+
+                    /* ✅ Image Left / Right Float */
+                    .about-description .image-style-align-left {
+                        float: left !important;
+                        margin-right: 25px !important;
+                        margin-bottom: 15px !important;
+                        max-width: 45% !important; /* Image 45% jagah legi, text baaki me aayega */
+                    }
+
+                    .about-description .image-style-align-right {
+                        float: right !important;
+                        margin-left: 25px !important;
+                        margin-bottom: 15px !important;
+                        max-width: 45% !important;
+                    }
+
+                    .about-description .image-style-align-center {
+                        display: block !important;
+                        margin: 15px auto !important;
+                        float: none !important;
+                    }
+
+                    /* Image Size Classes (If used in Editor) */
+                    .about-description .image.image-small { width: 30% !important; }
+                    .about-description .image.image-medium { width: 50% !important; }
+                    .about-description .image.image-large { width: 80% !important; }
+
                     .about-bottom-line { margin-top: 25px; width: 100%; height: 1px; background: #e8ebef; position: relative; }
                     .about-bottom-line span { position: absolute; left: 0; top: -1px; width: 65px; height: 3px; background: #ff6600; border-radius: 5px; }
 
@@ -267,6 +314,21 @@ function About() {
                         .about-title { font-size: 22px; } 
                         .about-short-intro { font-size: 15px; } 
                         .about-description { font-size: 14px; } 
+
+                        /* ✅ Mobile me float remove kardo taaki image full width dikhe */
+                        .about-description .image-style-align-left,
+                        .about-description .image-style-align-right {
+                            float: none !important;
+                            margin: 10px auto !important;
+                            display: block !important;
+                            max-width: 100% !important;
+                        }
+
+                        .about-description .image.image-small,
+                        .about-description .image.image-medium,
+                        .about-description .image.image-large {
+                            width: 100% !important;
+                        }
                     }
                 `}
             </style>

@@ -24,7 +24,7 @@ const { slug } = useParams();
   "/online-course-details": "Online Course Details",
   "/study-centres": "Study Centres",
   "/approvals-achievements": <>Approvals <br/>Achievements</>,
-  "/admission-consultant-partner": "Admission Consultant Registration",
+  "/admission-consultant-partner": "Admission Consultant",
 };
 
 let currentPath = location.pathname;

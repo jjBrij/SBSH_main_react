@@ -1,4 +1,4 @@
-import{r as e}from"./rolldown-runtime-hePW80VL.js";import{t}from"./api-C6mtWg-S.js";import{_ as n,d as r,l as i,u as a}from"./index-Dlx9wpcq.js";var o=e(n(),1),s=a();function c(){let[e,n]=(0,o.useState)([]);(0,o.useEffect)(()=>{a()},[]);let a=async()=>{try{let[e,t]=await Promise.all([i(1145),i(1151)]),r=[...e||[],...t||[]].filter(e=>e.isActive===1);n(r)}catch(e){console.log(`Page data error:`,e),n([])}},c=(e,t=100)=>{if(!e||typeof document>`u`)return{html:e||``,isTruncated:!1};try{let n=new DOMParser().parseFromString(e,`text/html`),r=0,i=!1,a=e=>{if(i)return null;if(e.nodeType===Node.TEXT_NODE){let n=e.textContent.split(/(\s+)/),a=``;for(let e of n)if(e.trim()===``)(a.length>0||r>0)&&(a+=e);else if(r<t)a+=e,r++;else{i=!0;break}return a?document.createTextNode(a):null}if(e.nodeType===Node.ELEMENT_NODE){if([`SCRIPT`,`STYLE`,`NOSCRIPT`].includes(e.tagName))return null;let t=e.cloneNode(!1),n=!1;for(let r of e.childNodes){let e=a(r);if(e&&(t.appendChild(e),n=!0),i&&!e)break}return n||[`BR`,`IMG`,`HR`].includes(e.tagName)?t:null}return null},o=document.createElement(`div`);for(let e of n.body.childNodes){let t=a(e);if(t&&o.appendChild(t),i)break}let s=e=>{let t=Array.from(e.children);for(let e of t)s(e),e.children.length===0&&e.textContent.trim()===``&&![`BR`,`IMG`,`HR`].includes(e.tagName)&&e.remove()};return s(o),{html:o.innerHTML,isTruncated:i}}catch(t){return console.error(`Error truncating HTML`,t),{html:e,isTruncated:!1}}},l=e=>e.productTypeId===1145?`/about/chairman-message`:e.productTypeId===1151?`/about/intro-shaheed-bhagat-singh`:`/about/${e.slug||e.menu_slug||``}`;return!e||e.length===0?null:(0,s.jsxs)(s.Fragment,{children:[e.map((e,n)=>{let i=e.productCategoryDocuments?.[0]?.fileupload||``,a=i?i.startsWith(`http`)?i:`${t}${i.startsWith(`/`)?``:`/`}${i}`:``,o=a&&/\.(jpeg|jpg|gif|png|webp|svg)(\?.*)?$/i.test(a),u=l(e),{html:d,isTruncated:f}=c(e.descrption,100);return(0,s.jsxs)(`section`,{className:`why-choose-section`,children:[(0,s.jsx)(`div`,{className:`why-bg-circle why-bg-circle-one`}),(0,s.jsx)(`div`,{className:`why-bg-circle why-bg-circle-two`}),(0,s.jsx)(`div`,{className:`why-choose-container`,children:(0,s.jsxs)(`div`,{className:o?`why-choose-row`:`why-choose-row why-choose-row-no-image`,children:[o&&(0,s.jsx)(`div`,{className:`why-choose-image-col`,children:(0,s.jsxs)(`div`,{className:`why-choose-image-wrapper`,children:[(0,s.jsx)(`span`,{className:`image-decoration decoration-one`}),(0,s.jsx)(`span`,{className:`image-decoration decoration-two`}),(0,s.jsx)(`span`,{className:`image-dots image-dots-one`}),(0,s.jsx)(`span`,{className:`image-dots image-dots-two`}),(0,s.jsx)(`img`,{src:a,alt:e.name||`Shaheed Bhagat Singh Health and Education`,className:`why-choose-image`,loading:`lazy`,width:`480`,height:`430`,onError:e=>{e.currentTarget.style.display=`none`}})]})}),(0,s.jsx)(`div`,{className:`why-choose-content-col`,children:(0,s.jsxs)(`div`,{className:`why-choose-content`,children:[(0,s.jsxs)(`div`,{className:`section-label`,children:[(0,s.jsx)(`span`,{className:`label-line`}),(0,s.jsx)(`span`,{className:`label-text`,children:e.productType||``})]}),(0,s.jsx)(`h2`,{className:`why-choose-title`,children:e.name}),(0,s.jsxs)(`div`,{className:`heading-decoration`,children:[(0,s.jsx)(`span`,{className:`heading-dot`}),(0,s.jsx)(`span`,{className:`heading-line`}),(0,s.jsx)(`span`,{className:`heading-dot`})]}),(0,s.jsx)(`div`,{className:`about-description`,dangerouslySetInnerHTML:{__html:d}}),f&&(0,s.jsxs)(r,{to:u,state:{id:e.productTypeId},className:`read-more-btn`,"aria-label":`Read more about ${e.name}`,children:[(0,s.jsx)(`span`,{children:`Read More`}),(0,s.jsx)(`i`,{className:`fas fa-arrow-right`})]}),(0,s.jsxs)(`div`,{className:`why-choose-footer`,children:[(0,s.jsx)(`span`,{className:`footer-line`}),(0,s.jsx)(`span`,{className:`footer-dot`}),(0,s.jsx)(`span`,{className:`footer-small-line`})]})]})})]})})]},e.id??n)}),(0,s.jsx)(`style`,{children:`
+import{r as e}from"./rolldown-runtime-hePW80VL.js";import{t}from"./api-C6mtWg-S.js";import{_ as n,d as r,l as i,u as a}from"./index-CwZ_Ruxc.js";var o=e(n(),1),s=a();function c(){let[e,n]=(0,o.useState)([]);(0,o.useEffect)(()=>{a()},[]);let a=async()=>{try{let[e,t]=await Promise.all([i(1145),i(1151)]),r=[...e||[],...t||[]].filter(e=>e.isActive===1);n(r)}catch(e){console.log(`Page data error:`,e),n([])}},c=(e,t=100)=>{if(!e||typeof document>`u`)return{html:e||``,isTruncated:!1};try{let n=new DOMParser().parseFromString(e,`text/html`),r=0,i=!1,a=e=>{if(i)return null;if(e.nodeType===Node.TEXT_NODE){let n=e.textContent.split(/(\s+)/),a=``;for(let e of n)if(e.trim()===``)(a.length>0||r>0)&&(a+=e);else if(r<t)a+=e,r++;else{i=!0;break}return a?document.createTextNode(a):null}if(e.nodeType===Node.ELEMENT_NODE){if([`SCRIPT`,`STYLE`,`NOSCRIPT`].includes(e.tagName))return null;let t=e.cloneNode(!1),n=!1;for(let r of e.childNodes){let e=a(r);if(e&&(t.appendChild(e),n=!0),i&&!e)break}return n||[`BR`,`IMG`,`HR`].includes(e.tagName)?t:null}return null},o=document.createElement(`div`);for(let e of n.body.childNodes){let t=a(e);if(t&&o.appendChild(t),i)break}let s=e=>{let t=Array.from(e.children);for(let e of t)s(e),e.children.length===0&&e.textContent.trim()===``&&![`BR`,`IMG`,`HR`].includes(e.tagName)&&e.remove()};return s(o),{html:o.innerHTML,isTruncated:i}}catch(t){return console.error(`Error truncating HTML`,t),{html:e,isTruncated:!1}}},l=e=>e.productTypeId===1145?`/about/chairman-message`:e.productTypeId===1151?`/about/intro-shaheed-bhagat-singh`:`/about/${e.slug||e.menu_slug||``}`;return!e||e.length===0?null:(0,s.jsxs)(s.Fragment,{children:[e.map((e,n)=>{let i=e.productCategoryDocuments?.[0]?.fileupload||``,a=i?i.startsWith(`http`)?i:`${t}${i.startsWith(`/`)?``:`/`}${i}`:``,o=a&&/\.(jpeg|jpg|gif|png|webp|svg)(\?.*)?$/i.test(a),u=l(e),{html:d,isTruncated:f}=c(e.descrption,100);return(0,s.jsxs)(`section`,{className:`why-choose-section`,children:[(0,s.jsx)(`div`,{className:`why-bg-circle why-bg-circle-one`}),(0,s.jsx)(`div`,{className:`why-bg-circle why-bg-circle-two`}),(0,s.jsx)(`div`,{className:`why-choose-container`,children:(0,s.jsxs)(`div`,{className:o?`why-choose-row`:`why-choose-row why-choose-row-no-image`,children:[o&&(0,s.jsx)(`div`,{className:`why-choose-image-col`,children:(0,s.jsxs)(`div`,{className:`why-choose-image-wrapper`,children:[(0,s.jsx)(`span`,{className:`image-decoration decoration-one`}),(0,s.jsx)(`span`,{className:`image-decoration decoration-two`}),(0,s.jsx)(`span`,{className:`image-dots image-dots-one`}),(0,s.jsx)(`span`,{className:`image-dots image-dots-two`}),(0,s.jsx)(`img`,{src:a,alt:e.name||`Shaheed Bhagat Singh Health and Education`,className:`why-choose-image`,loading:`lazy`,width:`480`,height:`430`,onError:e=>{e.currentTarget.style.display=`none`}})]})}),(0,s.jsx)(`div`,{className:`why-choose-content-col`,children:(0,s.jsxs)(`div`,{className:`why-choose-content`,children:[(0,s.jsxs)(`div`,{className:`section-label`,children:[(0,s.jsx)(`span`,{className:`label-line`}),(0,s.jsx)(`span`,{className:`label-text`,children:e.productType||``})]}),(0,s.jsx)(`h2`,{className:`why-choose-title`,children:e.name}),(0,s.jsxs)(`div`,{className:`heading-decoration`,children:[(0,s.jsx)(`span`,{className:`heading-dot`}),(0,s.jsx)(`span`,{className:`heading-line`}),(0,s.jsx)(`span`,{className:`heading-dot`})]}),(0,s.jsx)(`div`,{className:`about-description`,dangerouslySetInnerHTML:{__html:d}}),(0,s.jsx)(`div`,{className:`read-more-action-wrapper`,children:f&&(0,s.jsxs)(r,{to:u,state:{id:e.productTypeId},className:`read-more-btn`,"aria-label":`Read more about ${e.name}`,children:[(0,s.jsx)(`span`,{children:`Read More`}),(0,s.jsx)(`i`,{className:`fas fa-arrow-right`})]})}),(0,s.jsxs)(`div`,{className:`why-choose-footer`,children:[(0,s.jsx)(`span`,{className:`footer-line`}),(0,s.jsx)(`span`,{className:`footer-dot`}),(0,s.jsx)(`span`,{className:`footer-small-line`})]})]})})]})})]},e.id??n)}),(0,s.jsx)(`style`,{children:`
                 /* =====================================================
                    MAIN SECTION
                 ====================================================== */
@@ -57,7 +57,7 @@ import{r as e}from"./rolldown-runtime-hePW80VL.js";import{t}from"./api-C6mtWg-S.
                     width: 100%;
                     display: grid;
                     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-                    align-items: center;
+                    align-items: start; /* ✅ Center se Start kiya taaki text upar se shuru ho */
                     gap: 70px;
                 }
 
@@ -287,25 +287,6 @@ import{r as e}from"./rolldown-runtime-hePW80VL.js";import{t}from"./api-C6mtWg-S.
                     margin-bottom: 0 !important;
                 }
 
-                .about-description ul,
-                .about-description ol {
-                    margin-top: 10px !important;
-                    margin-bottom: 16px !important;
-                    padding-left: 25px !important;
-                }
-
-                .about-description ul { list-style-type: disc !important; }
-                .about-description ol { list-style-type: decimal !important; }
-
-                .about-description li {
-                    margin-bottom: 8px !important;
-                    display: list-item !important; 
-                    text-align: left !important;
-                    font-size: inherit !important;
-                    line-height: inherit !important;
-                    color: inherit !important;
-                }
-
                 .about-description strong, 
                 .about-description b {
                     color: #063d59 !important;
@@ -322,11 +303,59 @@ import{r as e}from"./rolldown-runtime-hePW80VL.js";import{t}from"./api-C6mtWg-S.
                     color: #ff6600 !important;
                 }
 
+                /* =====================================================
+                   ✅ CKEDITOR IMAGE FIXES (TEXT KE BARABAR SIZE)
+                ====================================================== */
+                
+                .about-description figure.image {
+                    margin: 10px 0;
+                    display: table; 
+                    max-width: 100%;
+                }
+
                 .about-description img {
                     max-width: 100% !important;
+                    max-height: 250px !important;
+                    width: auto !important;
                     height: auto !important;
+                    object-fit: contain !important;
                     border-radius: 8px !important;
-                    margin: 10px 0 !important;
+                    margin: 0 !important;
+                }
+
+                .about-description .image-style-align-left {
+                    float: left !important;
+                    margin-right: 20px !important;
+                    margin-bottom: 10px !important;
+                    max-width: 45% !important;
+                }
+
+                .about-description .image-style-align-right {
+                    float: right !important;
+                    margin-left: 20px !important;
+                    margin-bottom: 10px !important;
+                    max-width: 45% !important;
+                }
+
+                .about-description .image-style-align-center {
+                    display: block !important;
+                    margin: 10px auto !important;
+                    float: none !important;
+                }
+
+                .about-description .image.image-small { width: 30% !important; }
+                .about-description .image.image-medium { width: 50% !important; }
+                .about-description .image.image-large { width: 80% !important; }
+
+                /* =====================================================
+                   ✅ BUTTON WRAPPER (Right Side Alignment)
+                ====================================================== */
+                .read-more-action-wrapper {
+                    display: flex;
+                    justify-content: flex-end; /* 👈 Button ko right side me push karega */
+                    width: 100%;
+                    margin-top: 20px;
+                    clear: both;
                 }
 
                 /* =====================================================
@@ -336,7 +365,6 @@ import{r as e}from"./rolldown-runtime-hePW80VL.js";import{t}from"./api-C6mtWg-S.
                     display: inline-flex;
                     align-items: center;
                     gap: 8px;
-                    margin-top: 22px;
                     padding: 9px 20px;
                     background: #07567f;
                     color: #ffffff;
@@ -455,6 +483,23 @@ import{r as e}from"./rolldown-runtime-hePW80VL.js";import{t}from"./api-C6mtWg-S.
                     .about-description h3 { font-size: 16px !important; }
                     .about-description h4, .about-description h5, .about-description h6 { font-size: 15px !important; }
                     .about-description ul, .about-description ol { padding-left: 20px !important; }
+
+                    .about-description .image-style-align-left,
+                    .about-description .image-style-align-right {
+                        float: none !important;
+                        margin: 10px auto !important;
+                        display: block !important;
+                    }
+                    
+                    .about-description img {
+                        max-height: 200px !important;
+                    }
+
+                    .about-description .image.image-small,
+                    .about-description .image.image-medium,
+                    .about-description .image.image-large {
+                        width: 100% !important;
+                    }
 
                     .why-choose-footer { margin-top: 20px; }
                     .read-more-btn { font-size: 12px; padding: 8px 16px; }

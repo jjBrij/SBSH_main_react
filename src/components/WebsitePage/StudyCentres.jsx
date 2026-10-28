@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
+ import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getStudyCentres } from "../DocumentPrintFiles/PrintService";
-
 
 function StudyCentres() {
     const [search, setSearch] = useState("");
@@ -10,6 +9,7 @@ function StudyCentres() {
     const [studyCentres, setStudyCentres] = useState([]);
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
+
     useEffect(() => {
         loadStudyCentres();
     }, []);
@@ -621,8 +621,6 @@ function StudyCentres() {
                     color: #334155;
                     font-size: 12px;
                     font-weight: 600;
-
-                    /* Address always stays in ONE line */
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
@@ -660,6 +658,7 @@ function StudyCentres() {
                     font-size: 11px;
                     font-weight: 800;
                     text-decoration: none;
+                    cursor: pointer;
                     transition: all 0.2s ease;
                 }
 
@@ -675,6 +674,33 @@ function StudyCentres() {
 
                 .authority-view-btn i {
                     font-size: 12px;
+                }
+
+                /* =========================
+                   STICKY AUTHORITY VIEW COLUMN
+                ========================== */
+
+                .study-table thead th:last-child,
+                .study-table tbody td:last-child {
+                    position: sticky;
+                    right: 0;
+                    z-index: 2;
+                    background: #ffffff;
+                    box-shadow: -6px 0 10px -6px rgba(15, 23, 42, 0.15);
+                }
+
+                .study-table thead th:last-child {
+                    background: #01507c;
+                    z-index: 3;
+                }
+
+                .study-table tbody tr:hover td:last-child {
+                    background: #f8fbfd;
+                }
+
+                .authority-letter-col {
+                    width: 130px;
+                    text-align: center;
                 }
 
                 /* =========================
@@ -1213,7 +1239,6 @@ function StudyCentres() {
 
                                                                 <div className="location-content">
 
-                                                                    {/* ADDRESS - ONE LINE */}
                                                                     {item.location && (
                                                                         <div
                                                                             className="location-address"
@@ -1223,14 +1248,12 @@ function StudyCentres() {
                                                                         </div>
                                                                     )}
 
-                                                                    {/* CITY */}
                                                                     {item.cityName && (
                                                                         <div className="location-place">
                                                                             {item.cityName}
                                                                         </div>
                                                                     )}
 
-                                                                    {/* STATE */}
                                                                     {item.stateName && (
                                                                         <div className="location-place">
                                                                             {item.stateName}
@@ -1243,23 +1266,26 @@ function StudyCentres() {
 
                                                         </td>
 
-                                                        {/* AUTHORITY LETTER */}
-
-                                                        <td>
+                                                        {/* AUTHORITY LETTER — STICKY + ID STATE SE */}
+                                                        <td className="authority-letter-col">
                                                             <div className="authority-letter">
 
-                                                                <a
-                                                                    href="#"
+                                                                <button
+                                                                    type="button"
                                                                     className="authority-view-btn"
                                                                     title="View Authority Letter"
-                                                                    onClick={(e) => {
-                                                                        e.preventDefault();
-                                                                        navigate(`/authority-letterPrint-print/${item.id}`);
-                                                                    }}
+                                                                    onClick={() =>
+                                                                        navigate(
+                                                                            "/authority-letterPrint-print",
+                                                                            {
+                                                                                state: { id: item.id },
+                                                                            }
+                                                                        )
+                                                                    }
                                                                 >
                                                                     <i className="fa fa-eye"></i>
                                                                     <span>View</span>
-                                                                </a>
+                                                                </button>
 
                                                             </div>
                                                         </td>

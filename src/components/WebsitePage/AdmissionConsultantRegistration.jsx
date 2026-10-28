@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
+ import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getStudyCentres } from "../DocumentPrintFiles/PrintService";
-
 
 function AdmissionConsultantRegistration() {
     const [search, setSearch] = useState("");
@@ -10,6 +9,7 @@ function AdmissionConsultantRegistration() {
     const [studyCentres, setStudyCentres] = useState([]);
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
+
     useEffect(() => {
         loadStudyCentres();
     }, []);
@@ -621,8 +621,6 @@ function AdmissionConsultantRegistration() {
                     color: #334155;
                     font-size: 12px;
                     font-weight: 600;
-
-                    /* Address always stays in ONE line */
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
@@ -660,6 +658,7 @@ function AdmissionConsultantRegistration() {
                     font-size: 11px;
                     font-weight: 800;
                     text-decoration: none;
+                    cursor: pointer;
                     transition: all 0.2s ease;
                 }
 
@@ -675,6 +674,33 @@ function AdmissionConsultantRegistration() {
 
                 .authority-view-btn i {
                     font-size: 12px;
+                }
+
+                /* =========================
+                   STICKY AUTHORITY VIEW COLUMN
+                ========================== */
+
+                .study-table thead th:last-child,
+                .study-table tbody td:last-child {
+                    position: sticky;
+                    right: 0;
+                    z-index: 2;
+                    background: #ffffff;
+                    box-shadow: -6px 0 10px -6px rgba(15, 23, 42, 0.15);
+                }
+
+                .study-table thead th:last-child {
+                    background: #01507c;
+                    z-index: 3;
+                }
+
+                .study-table tbody tr:hover td:last-child {
+                    background: #f8fbfd;
+                }
+
+                .authority-letter-col {
+                    width: 130px;
+                    text-align: center;
                 }
 
                 /* =========================
@@ -979,7 +1005,7 @@ function AdmissionConsultantRegistration() {
                         <div className="study-summary-content">
 
                             <span>
-                                Total Admission Consultant  List
+                                Total Admission Consultant List
                             </span>
 
                             <strong>
@@ -1058,7 +1084,7 @@ function AdmissionConsultantRegistration() {
                                 <div className="spinner"></div>
 
                                 <span>
-                                    Loading Admission Consultant  List...
+                                    Loading Admission Consultant List...
                                 </span>
 
                             </div>
@@ -1088,8 +1114,6 @@ function AdmissionConsultantRegistration() {
                                             <th>
                                                 Contact Information
                                             </th>
-
-                                          
 
                                             <th>
                                                 Authority Letter
@@ -1130,7 +1154,7 @@ function AdmissionConsultantRegistration() {
 
                                                         </td>
 
-                                                        {/* STUDY CENTRE NAME */}
+                                                        {/* ADMISSION CONSULTANT NAME */}
                                                         <td>
 
                                                             <div className="institute-box">
@@ -1176,26 +1200,6 @@ function AdmissionConsultantRegistration() {
 
                                                                 <div className="contact-details">
 
-                                                                    {/* {item.email && (
-                                                                        <a
-                                                                            href={`mailto:${item.email}`}
-                                                                        >
-                                                                            <i className="fa fa-envelope"></i>
-                                                                            {item.email}
-                                                                        </a>
-                                                                    )}
-
-                                                                    {item.mobileNo && (
-                                                                        <a
-                                                                            href={`tel:${item.mobileNo}`}
-                                                                        >
-                                                                            <i className="fa fa-phone"></i>
-                                                                            {item.mobileNo}
-                                                                        </a>
-                                                                    )} */}
-
-
- 
                                                                     {item.location && (
                                                                         <div
                                                                             className="location-address"
@@ -1205,14 +1209,12 @@ function AdmissionConsultantRegistration() {
                                                                         </div>
                                                                     )}
 
-                                                                    {/* CITY */}
                                                                     {item.cityName && (
                                                                         <div className="location-place">
                                                                             {item.cityName}
                                                                         </div>
                                                                     )}
 
-                                                                    {/* STATE */}
                                                                     {item.stateName && (
                                                                         <div className="location-place">
                                                                             {item.stateName}
@@ -1224,64 +1226,26 @@ function AdmissionConsultantRegistration() {
 
                                                         </td>
 
-                                                        {/* LOCATION */}
-                                                        {/* <td>
-
-                                                            <div className="location-box">
-
-                                                                <div className="location-icon">
-                                                                    <i className="fa fa-map-marker"></i>
-                                                                </div>
-
-                                                                <div className="location-content">
-
-                                                                    ADDRESS - ONE LINE
-                                                                    {item.location && (
-                                                                        <div
-                                                                            className="location-address"
-                                                                            title={item.location}
-                                                                        >
-                                                                            {item.location}
-                                                                        </div>
-                                                                    )}
-
-                                                                  
-                                                                    {item.cityName && (
-                                                                        <div className="location-place">
-                                                                            {item.cityName}
-                                                                        </div>
-                                                                    )}
-
-                                                                  
-                                                                    {item.stateName && (
-                                                                        <div className="location-place">
-                                                                            {item.stateName}
-                                                                        </div>
-                                                                    )}
-
-                                                                </div>
-
-                                                            </div>
-
-                                                        </td> */}
-
-                                                        {/* AUTHORITY LETTER */}
-
-                                                        <td>
+                                                        {/* AUTHORITY LETTER — STICKY + STATE SE ID */}
+                                                        <td className="authority-letter-col">
                                                             <div className="authority-letter">
 
-                                                                <a
-                                                                    href="#"
+                                                                <button
+                                                                    type="button"
                                                                     className="authority-view-btn"
                                                                     title="View Authority Letter"
-                                                                    onClick={(e) => {
-                                                                        e.preventDefault();
-                                                                        navigate(`/authority-letterPrint-print/${item.id}`);
-                                                                    }}
+                                                                    onClick={() =>
+                                                                        navigate(
+                                                                            "/authority-letterPrint-print",
+                                                                            {
+                                                                                state: { id: item.id },
+                                                                            }
+                                                                        )
+                                                                    }
                                                                 >
                                                                     <i className="fa fa-eye"></i>
                                                                     <span>View</span>
-                                                                </a>
+                                                                </button>
 
                                                             </div>
                                                         </td>
@@ -1296,7 +1260,7 @@ function AdmissionConsultantRegistration() {
                                             <tr>
 
                                                 <td
-                                                    colSpan="6"
+                                                    colSpan="5"
                                                     className="empty-state"
                                                 >
 
@@ -1307,13 +1271,13 @@ function AdmissionConsultantRegistration() {
                                                     </div>
 
                                                     <h5>
-                                                        No Admission Consultant  List Found
+                                                        No Admission Consultant List Found
                                                     </h5>
 
                                                     <p>
                                                         {search
                                                             ? "Try changing your search keyword."
-                                                            : "No active Admission Consultant  List are available at the moment."
+                                                            : "No active Admission Consultant List are available at the moment."
                                                         }
                                                     </p>
 
@@ -1359,7 +1323,7 @@ function AdmissionConsultantRegistration() {
                                         {filteredStudyCentres.length}
                                     </strong>{" "}
 
-                                    Admission Consultant  List
+                                    Admission Consultant List
 
                                 </div>
 

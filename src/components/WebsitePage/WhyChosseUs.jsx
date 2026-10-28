@@ -1,7 +1,7 @@
  import React, { useEffect, useState } from "react";
 import { getWebsiteContentdata } from "./HomeService";
 import { Link } from "react-router-dom";
-import { FILE_URL } from "../api"; // ✅ 1. FILE_URL Import kiya
+import { FILE_URL } from "../api";
 
 function WhyChosseUs() {
     const [whyChosseUs, setWhychosseus] = useState([]);
@@ -127,12 +127,10 @@ function WhyChosseUs() {
                 const doc = item.productCategoryDocuments?.[0];
                 const rawFileUrl = doc?.fileupload || "";
                 
-                // ✅ 2. Full URL Construct kiya
                 const fileUrl = rawFileUrl 
                     ? (rawFileUrl.startsWith('http') ? rawFileUrl : `${FILE_URL}${rawFileUrl.startsWith('/') ? '' : '/'}${rawFileUrl}`) 
                     : "";
 
-                // ✅ 3. Image Check thoda strong kiya (query params ke liye)
                 const isImage = fileUrl && /\.(jpeg|jpg|gif|png|webp|svg)(\?.*)?$/i.test(fileUrl);
                 const hasImage = isImage;
                 const readMoreLink = getReadMoreLink(item);
@@ -155,7 +153,6 @@ function WhyChosseUs() {
                                             <span className="image-dots image-dots-one"></span>
                                             <span className="image-dots image-dots-two"></span>
 
-                                            {/* ✅ 4. fileUrl use kiya yahan */}
                                             <img
                                                 src={fileUrl}
                                                 alt={item.name || "Shaheed Bhagat Singh Health and Education"}
@@ -189,17 +186,20 @@ function WhyChosseUs() {
                                             dangerouslySetInnerHTML={{ __html: truncatedHtml }}
                                         />
 
-                                        {isTruncated && (
-                                            <Link
-                                                to={readMoreLink}
-                                                state={{ id: item.productTypeId }}
-                                                className="read-more-btn"
-                                                aria-label={`Read more about ${item.name}`}
-                                            >
-                                                <span>Read More</span>
-                                                <i className="fas fa-arrow-right"></i>
-                                            </Link>
-                                        )}
+                                        {/* ✅ Naya Wrapper jo button ko right side me rakhega */}
+                                        <div className="read-more-action-wrapper">
+                                            {isTruncated && (
+                                                <Link
+                                                    to={readMoreLink}
+                                                    state={{ id: item.productTypeId }}
+                                                    className="read-more-btn"
+                                                    aria-label={`Read more about ${item.name}`}
+                                                >
+                                                    <span>Read More</span>
+                                                    <i className="fas fa-arrow-right"></i>
+                                                </Link>
+                                            )}
+                                        </div>
 
                                         <div className="why-choose-footer">
                                             <span className="footer-line"></span>
@@ -274,7 +274,7 @@ function WhyChosseUs() {
                     width: 100%;
                     display: grid;
                     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-                    align-items: center;
+                    align-items: start; /* ✅ Center se Start kiya taaki text upar se shuru ho */
                     gap: 70px;
                 }
 
@@ -504,25 +504,6 @@ function WhyChosseUs() {
                     margin-bottom: 0 !important;
                 }
 
-                .about-description ul,
-                .about-description ol {
-                    margin-top: 10px !important;
-                    margin-bottom: 16px !important;
-                    padding-left: 25px !important;
-                }
-
-                .about-description ul { list-style-type: disc !important; }
-                .about-description ol { list-style-type: decimal !important; }
-
-                .about-description li {
-                    margin-bottom: 8px !important;
-                    display: list-item !important; 
-                    text-align: left !important;
-                    font-size: inherit !important;
-                    line-height: inherit !important;
-                    color: inherit !important;
-                }
-
                 .about-description strong, 
                 .about-description b {
                     color: #063d59 !important;
@@ -539,11 +520,59 @@ function WhyChosseUs() {
                     color: #ff6600 !important;
                 }
 
+                /* =====================================================
+                   ✅ CKEDITOR IMAGE FIXES (TEXT KE BARABAR SIZE)
+                ====================================================== */
+                
+                .about-description figure.image {
+                    margin: 10px 0;
+                    display: table; 
+                    max-width: 100%;
+                }
+
                 .about-description img {
                     max-width: 100% !important;
+                    max-height: 250px !important;
+                    width: auto !important;
                     height: auto !important;
+                    object-fit: contain !important;
                     border-radius: 8px !important;
-                    margin: 10px 0 !important;
+                    margin: 0 !important;
+                }
+
+                .about-description .image-style-align-left {
+                    float: left !important;
+                    margin-right: 20px !important;
+                    margin-bottom: 10px !important;
+                    max-width: 45% !important;
+                }
+
+                .about-description .image-style-align-right {
+                    float: right !important;
+                    margin-left: 20px !important;
+                    margin-bottom: 10px !important;
+                    max-width: 45% !important;
+                }
+
+                .about-description .image-style-align-center {
+                    display: block !important;
+                    margin: 10px auto !important;
+                    float: none !important;
+                }
+
+                .about-description .image.image-small { width: 30% !important; }
+                .about-description .image.image-medium { width: 50% !important; }
+                .about-description .image.image-large { width: 80% !important; }
+
+                /* =====================================================
+                   ✅ BUTTON WRAPPER (Right Side Alignment)
+                ====================================================== */
+                .read-more-action-wrapper {
+                    display: flex;
+                    justify-content: flex-end; /* 👈 Button ko right side me push karega */
+                    width: 100%;
+                    margin-top: 20px;
+                    clear: both;
                 }
 
                 /* =====================================================
@@ -553,7 +582,6 @@ function WhyChosseUs() {
                     display: inline-flex;
                     align-items: center;
                     gap: 8px;
-                    margin-top: 22px;
                     padding: 9px 20px;
                     background: #07567f;
                     color: #ffffff;
@@ -672,6 +700,23 @@ function WhyChosseUs() {
                     .about-description h3 { font-size: 16px !important; }
                     .about-description h4, .about-description h5, .about-description h6 { font-size: 15px !important; }
                     .about-description ul, .about-description ol { padding-left: 20px !important; }
+
+                    .about-description .image-style-align-left,
+                    .about-description .image-style-align-right {
+                        float: none !important;
+                        margin: 10px auto !important;
+                        display: block !important;
+                    }
+                    
+                    .about-description img {
+                        max-height: 200px !important;
+                    }
+
+                    .about-description .image.image-small,
+                    .about-description .image.image-medium,
+                    .about-description .image.image-large {
+                        width: 100% !important;
+                    }
 
                     .why-choose-footer { margin-top: 20px; }
                     .read-more-btn { font-size: 12px; padding: 8px 16px; }

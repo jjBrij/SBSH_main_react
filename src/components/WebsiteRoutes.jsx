@@ -52,7 +52,7 @@ function WebsiteRoutes() {
             <Route path="news-events" element={<News />} />
             <Route path="contact-us" element={<Contact />} />
             <Route path="activities" element={<Activities />} />
-            <Route path="authority-letterPrint-print/:id" element={<AuthorityLetterPrint />} />
+            <Route path="authority-letterPrint-print" element={<AuthorityLetterPrint />} />
             <Route path="announcements" element={<AnnouncementPage />} />
             <Route path="approvals-achievements" element={<ApprovalsAchievements />} />
             <Route path="result" element={<Result />} />
