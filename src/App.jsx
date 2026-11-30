@@ -11,7 +11,7 @@ function App() {
       loader.style.opacity = '0';
       setTimeout(() => {
         loader.remove();
-      }, 100);
+      }, 300);
     }
   }, []);
 
