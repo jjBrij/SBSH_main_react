@@ -209,7 +209,7 @@ function ModelPage({ isOpen: externalIsOpen, onClose: externalOnClose, initialTa
                         <div className="model-page-title">
                             <div className="model-page-icon">{activeTab === "student" ? "🎓" : "🏢"}</div>
                             <div>
-                                <h3>{activeTab === "student" ? "Student Enquiry(JJ)" : "Franchise Enquiry"}</h3>
+                                <h3>{activeTab === "student" ? "Student Enquiry" : "Franchise Enquiry"}</h3>
                                 <span>Shaheed Bhagat Singh Health & Education</span>
                             </div>
                         </div>
